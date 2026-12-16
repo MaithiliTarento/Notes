@@ -1,9 +1,12 @@
 
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import { initClarity } from "./lib/clarity";
 
 import App from "./App";
 import "./index.css";
+
+initClarity();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
