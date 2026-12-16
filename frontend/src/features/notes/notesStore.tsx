@@ -28,7 +28,7 @@ export const useNotesStore = create<NotesStore>((set) => ({
       const data = await getNotes(filters);
 
       set({
-        notes: data,
+        notes: data.notes,
         loading: false,
       });
     } catch (error) {
