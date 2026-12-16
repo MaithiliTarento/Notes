@@ -17,7 +17,9 @@ async function request<T>(
     credentials: "include",
   });
 
-  const data: ApiResponse<T> = await response.json();
+ const data: ApiResponse<T> = await response
+  .json()
+  .catch(() => ({}) as ApiResponse<T>);
 
   if (!response.ok) {
     throw new Error(
