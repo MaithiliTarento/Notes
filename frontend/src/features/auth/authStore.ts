@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import posthog from "posthog-js";
 
 import {
   getCurrentUser,
@@ -25,12 +26,14 @@ export const useAuthStore = create<AuthState>((set) => ({
   checkAuth: async () => {
     try {
       const user = await getCurrentUser();
+     
 
       set({
         user,
         isAuthenticated: true,
         isLoading: false,
       });
+       posthog.identify(String(user.id));
     } catch {
       set({
         user: null,
@@ -51,6 +54,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     try {
       await logoutApi();
     } finally {
+      posthog.reset();
       set({
         user: null,
         isAuthenticated: false,

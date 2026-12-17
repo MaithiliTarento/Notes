@@ -1,4 +1,5 @@
 import { apiClient } from "./client";
+import posthog from "posthog-js";
 import type {
   Note,
   NoteCreate,
@@ -58,7 +59,9 @@ export async function getNote(id: string): Promise<Note> {
 }
 
 export async function createNote(data: NoteCreate): Promise<Note> {
-  return apiClient.post<Note>("/notes", data);
+  const note = await apiClient.post<Note>("/notes", data);
+  posthog.capture("note_created");
+  return note;
 }
 
 export async function updateNote(
@@ -70,8 +73,8 @@ export async function updateNote(
 
 export async function deleteNote(id: string): Promise<void> {
   await apiClient.delete(`/notes/${id}`);
+  posthog.capture("note_trashed");
 }
-
 
 
 export async function getTrash(): Promise<Note[]> {

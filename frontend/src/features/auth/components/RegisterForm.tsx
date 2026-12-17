@@ -6,6 +6,8 @@ import { register } from "../../../lib/api/authApi";
 import Input from "../../../components/Input";
 import Button from "../../../components/Button";
 
+import posthog from "posthog-js";
+
 function RegisterForm() {
   const navigate = useNavigate();
 
@@ -33,6 +35,7 @@ function RegisterForm() {
         email,
         password,
       });
+      posthog.capture("user_registered");
 
       navigate("/login");
     } catch (error) {
